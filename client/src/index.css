@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-brand-50: #f2f8ff;
+  --color-brand-100: #e1f0ff;
+  --color-brand-200: #bce0ff;
+  --color-brand-300: #82c2ff;
+  --color-brand-400: #3fa1ff;
+  --color-brand-500: #0D6EFD; /* Primary Royal Blue */
+  --color-brand-600: #025ce3;
+  --color-brand-700: #004bbd;
+  --color-brand-800: #003e9e;
+  --color-brand-900: #002B6B; /* Secondary Navy Blue */
+
+  --color-surface: #ffffff;
+  --color-surface-dark: #0b0f19;
+  --color-text-gray: #333333; /* Text Dark Gray */
+  --color-muted: #555555;
+  --color-border: #e2e8f0;
+  --color-border-dark: #1e293b;
+
+  --font-sans: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-white text-text-gray font-sans antialiased dark:bg-surface-dark dark:text-slate-200;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-white/70 backdrop-blur-md border border-white/20 dark:bg-slate-900/70 dark:border-slate-700/50;
+  }
+
+  .gradient-brand {
+    @apply bg-gradient-to-br from-brand-500 via-brand-600 to-brand-900;
+  }
+
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-none {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
